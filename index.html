@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finish Mode AI | Scale Your Business with Custom AI Automation</title>
+    <meta name="description" content="Automate and scale your business operations instantly with custom AI systems designed by Finish Mode AI.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* ====================================
+           1. CSS Variables and Base Styles
+           ==================================== */
+
+        :root {
+            /* Color Palette */
+            --color-navy: #0a0f1f;
+            --color-neon-green: #32ff9c;
+            --color-slate-1: #1e293b; /* Dark Slate for Background/Cards */
+            --color-slate-2: #475569; /* Lighter Slate for Text/Borders */
+            --color-white: #ffffff;
+            --color-dark-text: #e2e8f0;
+
+            /* Light Theme Variables (Default to Dark) */
+            --bg-color: var(--color-navy);
+            --header-bg: rgba(10, 15, 31, 0.95);
+            --text-color: var(--color-dark-text);
+            --card-bg: var(--color-slate-1);
+            --shadow-color: rgba(0, 0, 0, 0.4);
+
+            /* Typography */
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+
+            /* Spacing */
+            --space-lg: 5rem;
+            --space-md: 3rem;
+            --space-sm: 1.5rem;
+
+            /* Transition */
+            --transition-speed: 0.3s;
+        }
+
+        /* Light Mode Overrides */
+        body.light-mode {
+            --bg-color: var(--color-white);
+            --header-bg: rgba(255, 255, 255, 0.95);
+            --text-color: var(--color-navy);
+            --card-bg: #f8fafc; /* Very light gray */
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+
+        /* Reset and Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            color: var(--text-color);
+            transition: color var(--transition-speed);
+        }
+
+        section {
+            padding: var(--space-lg) var(--space-md);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        a {
+            color: var(--color-neon-green);
+            text-decoration: none;
+            transition: color var(--transition-speed);
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-md);
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50%;
+            height: 4px;
+            background-color: var(--color-neon-green);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* ====================================
+           2. Components: Button, Nav, Back-to-Top
+           ==================================== */
+
+        /* Primary Button Style */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--color-navy);
+            background-color: var(--color-neon-green);
+            border: 2px solid var(--color-neon-green);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color var(--transition-speed), transform var(--transition-speed), box-shadow var(--transition-speed);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .btn:hover {
+            background-color: #1aff8c; /* Slightly lighter neon green */
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(50, 255, 156, 0.4);
+        }
+
+        /* Header and Navigation */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--header-bg);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            box-shadow: 0 2px 10px var(--shadow-color);
+            transition: background-color var(--transition-speed), box-shadow var(--transition-speed);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem var(--space-md);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-white);
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--color-neon-green);
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        .nav-link {
+            padding: 0.5rem 0.75rem;
+            color: var(--text-color);
+            transition: color var(--transition-speed);
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--color-neon-green);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-neon-green);
+            transition: width var(--transition-speed) ease, left var(--transition-speed) ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none; /* Hide on desktop */
+            transition: color var(--transition-speed);
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 100%;
+            background-color: var(--color-navy);
+            z-index: 999;
+            transform: translateX(100%);
+            transition: transform var(--transition-speed) ease-in-out;
+            padding-top: 5rem;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .mobile-nav.open {
+            transform: translateX(0);
+        }
+
+        .mobile-nav-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .mobile-nav-list li a {
+            display: block;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            color: var(--text-color);
+            border-bottom: 1px solid var(--color-slate-1);
+        }
+
+        .mobile-nav-list li a:hover {
+            background-color: var(--color-slate-1);
+            color: var(--color-neon-green);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            color: var(--color-neon-green);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: color var(--transition-speed);
+        }
+
+        .theme-toggle:hover {
+            color: var(--color-neon-green);
+        }
+
+        /* Back-to-Top Button */
+        #back-to-top {
+            position: fixed;
+            bottom: var(--space-sm);
+            right: var(--space-sm);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--color-neon-green);
+            color: var(--color-navy);
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: none; /* Hidden by default */
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px 5px rgba(50, 255, 156, 0.7);
+            transition: opacity var(--transition-speed), transform var(--transition-speed);
+            z-index: 900;
+        }
+
+        #back-to-top:hover {
+            transform: scale(1.1);
+        }
+
+
+        /* ====================================
+           3. Section Styles
+           ==================================== */
+
+        /* Hero Section */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            padding-top: 6rem; /* Account for fixed header */
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-headline {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-headline span {
+            color: var(--color-neon-green);
+        }
+
+        .hero-subheadline {
+            font-size: 1.4rem;
+            margin-bottom: var(--space-md);
+            color: var(--color-dark-text);
+            opacity: 0.9;
+        }
+
+        /* Techy Background Grid Effect */
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.1;
+            z-index: 1;
+        }
+        
+        #hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 70%, rgba(50, 255, 156, 0.1), transparent 70%);
+            z-index: 2;
+        }
+
+
+        /* Features Section */
+        #features {
+            background-color: var(--card-bg);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-md);
+        }
+
+        .feature-card {
+            background-color: var(--bg-color);
+            padding: var(--space-sm);
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--color-slate-1);
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+            will-change: transform, box-shadow; /* Optimization for animation */
+        }
+
+        .light-mode .feature-card {
+             border-color: #e2e8f0;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(50, 255, 156, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--color-neon-green);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+
+        /* Process Section */
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            padding-top: var(--space-md);
+        }
+
+        .process-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 2rem;
+            padding: 1.5rem;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            border-left: 5px solid var(--color-neon-green);
+        }
+
+        .process-icon {
+            font-size: 3rem;
+            color: var(--color-neon-green);
+            flex-shrink: 0;
+            padding-top: 0.2rem;
+        }
+
+        .process-info h3 {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+
+        /* Video Section */
+        #video .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: var(--color-slate-1);
+            border-radius: 8px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+
+        #video .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Testimonials Section */
+        #testimonials {
+            background-color: var(--card-bg);
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-md);
+        }
+
+        .testimonial-card {
+            background-color: var(--bg-color);
+            padding: var(--space-sm);
+            border-radius: 8px;
+            box-shadow: 0 5px 10px var(--shadow-color);
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+            will-change: transform;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(50, 255, 156, 0.15);
+        }
+
+        .testimonial-quote {
+            font-style: italic;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--color-slate-2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--color-navy);
+            background-color: var(--color-neon-green);
+            flex-shrink: 0;
+        }
+
+        .author-details p {
+            margin: 0;
+        }
+
+        .author-details strong {
+            display: block;
+            font-size: 1.1rem;
+        }
+
+
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-md);
+            margin-top: var(--space-md);
+        }
+
+        .pricing-card {
+            background-color: var(--card-bg);
+            padding: var(--space-md) var(--space-sm);
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed), border-color var(--transition-speed);
+        }
+
+        .pricing-icon {
+            font-size: 3rem;
+            color: var(--color-neon-green);
+            margin-bottom: 1rem;
+        }
+
+        .pricing-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--color-neon-green);
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+
+        .price small {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            opacity: 0.7;
+            font-weight: 400;
+        }
+
+        .pricing-features {
+            list-style: none;
+            text-align: left;
+            margin: 1.5rem auto;
+            max-width: 250px;
+        }
+
+        .pricing-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed var(--color-slate-2);
+        }
+
+        .pricing-features li i {
+            margin-right: 0.5rem;
+            color: var(--color-neon-green);
+        }
+
+        /* Recommended Tier Highlight */
+        .pricing-card.recommended {
+            border-color: var(--color-neon-green);
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(50, 255, 156, 0.3);
+        }
+
+        .pricing-card.recommended:hover {
+            transform: scale(1.08);
+        }
+
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-md);
+        }
+
+        .contact-form-container {
+            background-color: var(--card-bg);
+            padding: var(--space-md);
+            border-radius: 8px;
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--color-slate-2);
+            border-radius: 4px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: border-color var(--transition-speed), background-color var(--transition-speed);
+        }
+        
+        .light-mode .contact-form input,
+        .light-mode .contact-form textarea {
+            border: 1px solid #cbd5e1;
+            background-color: var(--color-white);
+            color: var(--color-navy);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .contact-form .btn {
+            width: 100%;
+        }
+
+        .calendly-inline-container {
+            min-height: 600px;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+
+
+        /* Footer */
+        .footer {
+            padding: var(--space-sm) var(--space-md);
+            text-align: center;
+            border-top: 1px solid var(--color-slate-1);
+            color: var(--color-slate-2);
+            font-size: 0.9rem;
+        }
+
+
+        /* ====================================
+           4. Scroll Animation (Fade Up)
+           ==================================== */
+
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            transition-delay: var(--delay, 0s);
+        }
+
+        .scroll-animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        /* ====================================
+           5. Media Queries for Responsiveness
+           ==================================== */
+
+        /* Tablets and Smaller Desktops */
+        @media (max-width: 1024px) {
+            .hero-headline {
+                font-size: 3rem;
+            }
+
+            .nav-menu {
+                gap: 0.5rem;
+            }
+        }
+
+        /* Mobile Devices */
+        @media (max-width: 768px) {
+            :root {
+                --space-lg: 3rem;
+                --space-md: 2rem;
+                --space-sm: 1rem;
+            }
+            
+            /* Navigation */
+            .nav-menu {
+                display: none; /* Hide desktop menu */
+            }
+
+            .menu-toggle {
+                display: block; /* Show hamburger */
+            }
+
+            .hero-headline {
+                font-size: 2.5rem;
+            }
+
+            .hero-subheadline {
+                font-size: 1.2rem;
+            }
+
+            /* Sections */
+            .section-title {
+                font-size: 2rem;
+            }
+
+            /* Process */
+            .process-step {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+                border-left: none;
+                border-top: 5px solid var(--color-neon-green);
+            }
+            
+            .process-icon {
+                margin: 0 auto;
+                padding-top: 0;
+            }
+            
+            .process-info h3 {
+                font-size: 1.5rem;
+            }
+
+            /* Contact */
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            /* Pricing */
+            .pricing-card.recommended {
+                transform: none; /* Remove extra scaling on mobile */
+            }
+            .pricing-card.recommended:hover {
+                 transform: none;
+            }
+        }
+
+        /* Smaller Phones */
+        @media (max-width: 480px) {
+            .hero-headline {
+                font-size: 2rem;
+            }
+            .btn {
+                padding: 0.75rem 2rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <header class="header">
+        <div class="nav-container">
+            <a href="#hero" class="logo">Finish Mode<span> AI</span></a>
+
+            <nav class="nav-menu">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#process" class="nav-link">Process</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="nav-controls">
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle light/dark theme">
+                    <i class="fas fa-sun"></i>
+                </button>
+                
+                <button class="menu-toggle" id="menu-toggle" aria-label="Open mobile menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="mobile-nav" id="mobile-nav">
+        <i class="fas fa-times close-btn" id="close-mobile-nav"></i>
+        <ul class="mobile-nav-list">
+            <li><a href="#features" class="mobile-nav-link">Features</a></li>
+            <li><a href="#process" class="mobile-nav-link">Process</a></li>
+            <li><a href="#pricing" class="mobile-nav-link">Pricing</a></li>
+            <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+            <li><a href="https://calendly.com/your-calednly-link" target="_blank" class="btn" style="width: 80%; margin: 1rem 2rem;">Book a Call</a></li>
+        </ul>
+    </nav>
+    
+    <main>
+        <section id="hero">
+            <div class="hero-content">
+                <h1 class="hero-headline scroll-animate" style="--delay: 0s;">
+                    The Automation Era is Here. <br> Scale Your Business with Custom <span>AI Systems</span>.
+                </h1>
+                <p class="hero-subheadline scroll-animate" style="--delay: 0.2s;">
+                    Finish Mode AI designs, deploys, and manages proprietary AI solutions that automate repetitive tasks, optimize workflows, and unlock exponential growth.
+                </p>
+                <a href="#contact" class="btn scroll-animate" style="--delay: 0.4s;">Book a Call Now</a>
+            </div>
+        </section>
+
+        <section id="features" class="text-center">
+            <h2 class="section-title scroll-animate">AI-Powered Solutions</h2>
+            <div class="features-grid">
+                
+                <div class="feature-card scroll-animate" style="--delay: 0.1s;">
+                    <i class="fas fa-robot feature-icon"></i>
+                    <h3>Custom AI Agents</h3>
+                    <p>Proprietary LLMs and custom models tailored specifically to your business logic and data, not generic APIs.</p>
+                </div>
+
+                <div class="feature-card scroll-animate" style="--delay: 0.2s;">
+                    <i class="fas fa-cogs feature-icon"></i>
+                    <h3>Workflow Automation</h3>
+                    <p>Seamlessly connect systems (CRM, ERP, internal tools) for end-to-end process automation without human intervention.</p>
+                </div>
+
+                <div class="feature-card scroll-animate" style="--delay: 0.3s;">
+                    <i class="fas fa-chart-line feature-icon"></i>
+                    <h3>Data Optimization</h3>
+                    <p>AI-driven analysis and predictive modeling to identify bottlenecks, optimize resources, and forecast performance.</p>
+                </div>
+
+                <div class="feature-card scroll-animate" style="--delay: 0.4s;">
+                    <i class="fas fa-shield-alt feature-icon"></i>
+                    <h3>Secure & Compliant</h3>
+                    <p>Enterprise-grade security and full compliance integration to ensure your data and operations remain protected.</p>
+                </div>
+
+                <div class="feature-card scroll-animate" style="--delay: 0.5s;">
+                    <i class="fas fa-headset feature-icon"></i>
+                    <h3>24/7 AI Support</h3>
+                    <p>Dedicated maintenance and real-time monitoring to guarantee maximum uptime and continuous model refinement.</p>
+                </div>
+            </div>
+        </section>
+
+        ---
+
+        <section id="process" class="text-center">
+            <h2 class="section-title scroll-animate">How Finish Mode AI Transforms Your Business</h2>
+            <div class="process-steps">
+                
+                <div class="process-step scroll-animate" style="--delay: 0.1s;">
+                    <i class="fas fa-search process-icon"></i>
+                    <div class="process-info text-left">
+                        <h3>1. Audit & Strategy</h3>
+                        <p>We deep-dive into your current operations, identify the highest-value automation opportunities, and craft a bespoke AI implementation roadmap tailored to your ROI goals.</p>
+                    </div>
+                </div>
+
+                <div class="process-step scroll-animate" style="--delay: 0.3s;">
+                    <i class="fas fa-microchip process-icon"></i>
+                    <div class="process-info text-left">
+                        <h3>2. AI System Design</h3>
+                        <p>Our engineers build and train custom AI models (LLMs, computer vision, etc.) and design the complete system architecture for seamless and reliable performance.</p>
+                    </div>
+                </div>
+
+                <div class="process-step scroll-animate" style="--delay: 0.5s;">
+                    <i class="fas fa-rocket process-icon"></i>
+                    <div class="process-info text-left">
+                        <h3>3. Integration & Optimization</h3>
+                        <p>We integrate the AI directly into your existing software stack, launch the system, and provide continuous monitoring and optimization for peak efficiency and scale.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        ---
+
+        <section id="video" class="text-center">
+            <h2 class="section-title scroll-animate">See Our AI in Action</h2>
+            <div class="video-container scroll-animate">
+                <iframe 
+                    width="560" 
+                    height="315" 
+                    src="https://www.youtube.com/embed/dQw4w9WgXcQ?rel=0" 
+                    title="YouTube video player" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </section>
+
+        ---
+
+        <section id="testimonials" class="text-center">
+            <h2 class="section-title scroll-animate">What Our Clients Say</h2>
+            <div class="testimonials-grid">
+                
+                <div class="testimonial-card scroll-animate" style="--delay: 0.1s;">
+                    <p class="testimonial-quote">"Implementing Finish Mode AI's custom system was a game-changer. We automated 80% of our lead qualification process, saving 40+ hours per week in the first month."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"><i class="fas fa-briefcase"></i></div>
+                        <div class="author-details">
+                            <strong>Sarah J.</strong>
+                            <p>CEO, Synergy Solutions</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card scroll-animate" style="--delay: 0.3s;">
+                    <p class="testimonial-quote">"The process was smooth and the integration was flawless. Their AI is now managing our entire inventory forecasting, something we struggled with for years. Highly recommended."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"><i class="fas fa-building"></i></div>
+                        <div class="author-details">
+                            <strong>Mark A.</strong>
+                            <p>COO, Global Logistics Inc.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card scroll-animate" style="--delay: 0.5s;">
+                    <p class="testimonial-quote">"Unlike other services, Finish Mode AI truly tailored the model to our niche market data. The accuracy and speed are unparalleled. Our operating cost dropped significantly."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"><i class="fas fa-handshake"></i></div>
+                        <div class="author-details">
+                            <strong>Emily R.</strong>
+                            <p>VP of Operations, FinTech</p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+
+        ---
+
+        <section id="pricing" class="text-center">
+            <h2 class="section-title scroll-animate">Flexible Pricing to Match Your Scale</h2>
+            <div class="pricing-grid">
+                
+                <div class="pricing-card scroll-animate" style="--delay: 0.1s;">
+                    <i class="fas fa-bolt pricing-icon"></i>
+                    <h3>Starter</h3>
+                    <p class="price">$1,999<small>/mo</small></p>
+                    <p>Perfect for small teams starting their automation journey.</p>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check-circle"></i> 1 Core AI Agent</li>
+                        <li><i class="fas fa-check-circle"></i> Basic API Integration</li>
+                        <li><i class="fas fa-check-circle"></i> 5,000 AI Operations/mo</li>
+                        <li><i class="fas fa-check-circle"></i> Email Support</li>
+                    </ul>
+                    <a href="#contact" class="btn">Start Automating</a>
+                </div>
+
+                <div class="pricing-card recommended scroll-animate" style="--delay: 0.3s;">
+                    <i class="fas fa-lightbulb pricing-icon"></i>
+                    <h3>Growth</h3>
+                    <p class="price">$4,999<small>/mo</small></p>
+                    <p>Recommended for scaling businesses needing robust automation.</p>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check-circle"></i> Up to 3 Custom AI Agents</li>
+                        <li><i class="fas fa-check-circle"></i> Advanced System Integration</li>
+                        <li><i class="fas fa-check-circle"></i> 50,000 AI Operations/mo</li>
+                        <li><i class="fas fa-check-circle"></i> Dedicated Technical Account Manager</li>
+                        <li><i class="fas fa-check-circle"></i> Quarterly Optimization Audit</li>
+                    </ul>
+                    <a href="#contact" class="btn">Get Started</a>
+                </div>
+
+                <div class="pricing-card scroll-animate" style="--delay: 0.5s;">
+                    <i class="fas fa-crown pricing-icon"></i>
+                    <h3>Automated Empire</h3>
+                    <p class="price">Custom</p>
+                    <p>Full-scale enterprise solution for total business transformation.</p>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check-circle"></i> Unlimited AI Agents</li>
+                        <li><i class="fas fa-check-circle"></i> Dedicated Infrastructure</li>
+                        <li><i class="fas fa-check-circle"></i> Unlimited AI Operations</li>
+                        <li><i class="fas fa-check-circle"></i> 24/7 Priority Support</li>
+                        <li><i class="fas fa-check-circle"></i> On-Site Strategy Sessions</li>
+                    </ul>
+                    <a href="#contact" class="btn">Contact Sales</a>
+                </div>
+            </div>
+        </section>
+
+        ---
+
+        <section id="contact">
+            <h2 class="section-title text-center scroll-animate">Ready to Transform Your Operations?</h2>
+            <div class="contact-content">
+                
+                <div class="contact-form-container scroll-animate" style="--delay: 0.1s;">
+                    <h3>Send us a Message</h3>
+                    <form class="contact-form" action="#" method="POST">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+
+                        <label for="email">Work Email</label>
+                        <input type="email" id="email" name="email" required>
+
+                        <label for="message">What is your biggest automation challenge?</label>
+                        <textarea id="message" name="message" required></textarea>
+
+                        <button type="submit" class="btn">Submit Inquiry</button>
+                    </form>
+                </div>
+                
+                <div class="calendly-inline-container scroll-animate" style="--delay: 0.3s;">
+                    <div 
+                        class="calendly-inline-widget" 
+                        data-url="https://calendly.com/your-calednly-link/30min-consultation"
+                        style="min-width:320px;height:100%;">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="footer">
+        &copy; 2025 Finish Mode AI. All rights reserved. | Built with 🤖 and <i class="fas fa-heart" style="color: var(--color-neon-green);"></i>.
+    </footer>
+
+    <button id="back-to-top" title="Go to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // ====================================
+            // DOM Elements
+            // ====================================
+            const body = document.body;
+            const themeToggle = document.getElementById('theme-toggle');
+            const mobileNav = document.getElementById('mobile-nav');
+            const menuToggle = document.getElementById('menu-toggle');
+            const closeMobileNav = document.getElementById('close-mobile-nav');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+            const backToTopButton = document.getElementById('back-to-top');
+            const scrollAnimates = document.querySelectorAll('.scroll-animate');
+
+            // ====================================
+            // 1. Theme Switcher Functionality
+            // ====================================
+            
+            // Initial theme setting from localStorage or system preference
+            function getInitialTheme() {
+                const storedTheme = localStorage.getItem('theme');
+                if (storedTheme) {
+                    return storedTheme;
+                }
+                // Default to dark mode if no preference is found
+                return 'dark-mode'; 
+            }
+
+            function setTheme(theme) {
+                if (theme === 'light-mode') {
+                    body.classList.remove('dark-mode');
+                    body.classList.add('light-mode');
+                    themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                    // Calendly theme sync: set to "white" for light mode
+                    document.querySelector('.calendly-inline-widget')?.classList.remove('calendly-dark');
+                    document.querySelector('.calendly-inline-widget')?.classList.add('calendly-light');
+                } else {
+                    body.classList.remove('light-mode');
+                    body.classList.add('dark-mode');
+                    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                     // Calendly theme sync: set to "dark" for dark mode
+                    document.querySelector('.calendly-inline-widget')?.classList.remove('calendly-light');
+                    document.querySelector('.calendly-inline-widget')?.classList.add('calendly-dark');
+                }
+                localStorage.setItem('theme', theme);
+            }
+            
+            // Apply initial theme
+            setTheme(getInitialTheme());
+
+            themeToggle.addEventListener('click', function() {
+                const newTheme = body.classList.contains('dark-mode') ? 'light-mode' : 'dark-mode';
+                setTheme(newTheme);
+            });
+
+
+            // ====================================
+            // 2. Mobile Navigation Toggle
+            // ====================================
+            
+            function toggleMobileNav() {
+                mobileNav.classList.toggle('open');
+                body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+            }
+
+            menuToggle.addEventListener('click', toggleMobileNav);
+            closeMobileNav.addEventListener('click', toggleMobileNav);
+            
+            // Close mobile menu when a link is clicked
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', toggleMobileNav);
+            });
+
+
+            // ====================================
+            // 3. Smooth Scrolling
+            // ====================================
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - document.querySelector('.header').offsetHeight, // Adjust for fixed header
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+
+            // ====================================
+            // 4. Back-to-Top Button
+            // ====================================
+            window.addEventListener('scroll', function() {
+                // Show button after scrolling 400px
+                if (window.scrollY > 400) {
+                    backToTopButton.style.display = 'flex';
+                } else {
+                    backToTopButton.style.display = 'none';
+                }
+            });
+
+            backToTopButton.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+
+            // ====================================
+            // 5. Scroll-Triggered Animations (Intersection Observer)
+            // ====================================
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1 // Trigger when 10% of element is visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Stop observing once visible
+                    }
+                });
+            }, observerOptions);
+
+            scrollAnimates.forEach(element => {
+                observer.observe(element);
+            });
+
+
+            // ====================================
+            // 6. Pricing Card Hover Highlight (Optional JS-only addition for dynamic effect)
+            // ====================================
+            // Note: The main highlight is done with CSS classes, this is for subtle mouse interaction
+            const pricingCards = document.querySelectorAll('.pricing-card');
+
+            pricingCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    card.style.borderColor = 'var(--color-neon-green)';
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    if (!card.classList.contains('recommended')) {
+                        card.style.borderColor = 'transparent';
+                    }
+                });
+            });
+            
+            // ====================================
+            // 7. Calendly Theme Sync Post-Load
+            // ====================================
+            // Ensure Calendly theme is set correctly after its script loads
+            const calendlyObserver = new MutationObserver((mutationsList, observer) => {
+                // Check for the Calendly iframe or content to be loaded
+                const calendlyWidget = document.querySelector('.calendly-inline-widget iframe');
+                if (calendlyWidget) {
+                    // Sync the theme immediately after the widget is likely rendered
+                    setTheme(localStorage.getItem('theme') || 'dark-mode');
+                    observer.disconnect(); // Stop observing once synced
+                }
+            });
+
+            const calendlyContainer = document.querySelector('.calendly-inline-container');
+            if (calendlyContainer) {
+                 // Start observing the target element for configured mutations
+                calendlyObserver.observe(calendlyContainer, { childList: true, subtree: true });
+            }
+        });
+    </script>
+</body>
+</html>
